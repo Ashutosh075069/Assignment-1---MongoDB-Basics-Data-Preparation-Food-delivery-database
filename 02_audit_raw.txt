@@ -1,0 +1,163 @@
+DATA QUALITY AUDIT OF RAW DATA
+coll         | check                                                      | n    
+-------------+------------------------------------------------------------+------
+customers    | documents                                                  | 126  
+customers    | duplicate people (same phone)                              | 6    
+customers    | city spelled in a non-standard way                         | 41   
+customers    | city missing or empty                                      | 4    
+customers    | email empty string or field absent                         | 9    
+customers    | email has capital letters                                  | 7    
+customers    | email is null (allowed, optional field)                    | 4    
+customers    | phone not a 10 digit mobile number                         | 16   
+customers    | phone is null (allowed, optional field)                    | 0    
+customers    | is_premium not a boolean                                   | 8    
+customers    | signup_date stored as text                                 | 123  
+customers    | signup_date is not a real date                             | 2    
+customers    | signup_date is null (allowed, unknown for old accounts)    | 3    
+customers    | name has odd spacing or capitals                           | 12   
+restaurants  | documents                                                  | 26   
+restaurants  | duplicate restaurants (same name and city)                 | 2    
+restaurants  | city spelled in a non-standard way                         | 10   
+restaurants  | cuisines stored as text, not an array                      | 4    
+restaurants  | cuisine label not in the standard list                     | 12   
+restaurants  | rating_avg stored as text                                  | 4    
+restaurants  | rating_avg outside 0 to 5                                  | 3    
+restaurants  | rating_avg missing or null (allowed, new restaurants)      | 3    
+restaurants  | avg_prep_minutes zero or negative                          | 2    
+restaurants  | is_active not a boolean                                    | 5    
+restaurants  | opened_on stored as text                                   | 26   
+restaurants  | name has extra spaces                                      | 4    
+riders       | documents                                                  | 31   
+riders       | duplicate riders (same phone)                              | 1    
+riders       | vehicle.type not in the standard list                      | 12   
+riders       | vehicle.number not in plate format                         | 7    
+riders       | status not in the standard list                            | 8    
+riders       | joined_on stored as text                                   | 31   
+orders       | documents                                                  | 615  
+orders       | duplicate rows (same order_no)                             | 15   
+orders       | order_no has spaces                                        | 6    
+orders       | status not Delivered or Cancelled                          | 41   
+orders       | payment.method not in the standard list                    | 46   
+orders       | customer_id has spaces or lower case                       | 12   
+orders       | rider_id has spaces or lower case                          | 5    
+orders       | order_value stored as text                                 | 10   
+orders       | distance_km stored as text                                 | 8    
+orders       | an item qty stored as text                                 | 6    
+orders       | placed_at stored as text                                   | 615  
+orders       | distance_km missing or null (allowed, GPS failure)         | 6    
+orders       | distance_km zero or negative                               | 4    
+orders       | distance_km above 50                                       | 3    
+orders       | rating outside 1 to 5                                      | 4    
+orders       | an item qty zero or negative                               | 5    
+orders       | placed_at is not a real date                               | 4    
+orders       | delivered_at earlier than placed_at                        | 6    
+orders       | delivery_minutes disagrees with the timestamps             | 7    
+orders       | Delivered order without a rider                            | 5    
+orders       | Cancelled order that has a delivered_at                    | 3    
+orders       | customer_id points to no customer                          | 4    
+orders       | restaurant_id points to no restaurant                      | 3    
+orders       | rider_id points to no rider                                | 3    
+
+Distinct city spellings in customers_raw:
+[
+  {
+    _id: 'Delhi',
+    n: 37
+  },
+  {
+    _id: 'Gurugram',
+    n: 25
+  },
+  {
+    _id: 'Noida',
+    n: 19
+  },
+  {
+    _id: 'New Delhi',
+    n: 6
+  },
+  {
+    _id: null,
+    n: 4
+  },
+  {
+    _id: ' delhi',
+    n: 4
+  },
+  {
+    _id: 'Gurugram ',
+    n: 4
+  },
+  {
+    _id: 'Noida ',
+    n: 4
+  },
+  {
+    _id: 'delhi',
+    n: 4
+  },
+  {
+    _id: 'gurugram',
+    n: 4
+  },
+  {
+    _id: 'Delhi ',
+    n: 3
+  },
+  {
+    _id: 'Gurgaon',
+    n: 3
+  },
+  {
+    _id: 'NOIDA',
+    n: 3
+  },
+  {
+    _id: 'noida',
+    n: 3
+  },
+  {
+    _id: 'GURUGRAM',
+    n: 2
+  },
+  {
+    _id: 'DELHI',
+    n: 1
+  }
+]
+
+Distinct status spellings in orders_raw:
+[
+  {
+    _id: 'Delivered',
+    n: 508
+  },
+  {
+    _id: 'Cancelled',
+    n: 66
+  },
+  {
+    _id: 'Delivered ',
+    n: 17
+  },
+  {
+    _id: 'delivered',
+    n: 13
+  },
+  {
+    _id: 'DELIVERED',
+    n: 7
+  },
+  {
+    _id: 'Canceled',
+    n: 2
+  },
+  {
+    _id: 'CANCELLED',
+    n: 1
+  },
+  {
+    _id: 'canceled',
+    n: 1
+  }
+]

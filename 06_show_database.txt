@@ -1,0 +1,97 @@
+MongoDB server version: 9.0.9
+
+COLLECTIONS IN fooddash
+customers           120 documents
+customers_raw       126 documents
+dq_log               48 documents
+orders              582 documents
+orders_raw          615 documents
+orders_rejected      18 documents
+restaurants          24 documents
+restaurants_raw      26 documents
+riders               30 documents
+riders_raw           31 documents
+
+ONE ORDER (items and payment are embedded, the three _id fields are references)
+{
+  order_no: 'ORD-10001',
+  customer_id: 'C015',
+  restaurant_id: 'R24',
+  rider_id: 'D15',
+  placed_at: ISODate('2026-03-01T14:39:00.000Z'),
+  status: 'Delivered',
+  items: [
+    {
+      item_name: 'Chocolate Brownie',
+      qty: 2,
+      unit_price: 155
+    },
+    {
+      item_name: 'Rasmalai',
+      qty: 2,
+      unit_price: 145
+    },
+    {
+      item_name: 'Cheesecake',
+      qty: 1,
+      unit_price: 230
+    }
+  ],
+  order_value: 830,
+  delivery_fee: 25,
+  distance_km: 1.9,
+  payment: {
+    method: 'Wallet',
+    status: 'Paid'
+  },
+  delivered_at: ISODate('2026-03-01T15:18:00.000Z'),
+  delivery_minutes: 39,
+  rating: 3,
+  cancel_reason: null
+}
+
+INDEXES ON orders
+[
+  {
+    name: '_id_',
+    key: {
+      _id: 1
+    },
+    unique: true
+  },
+  {
+    name: 'order_no_1',
+    key: {
+      order_no: 1
+    },
+    unique: true
+  },
+  {
+    name: 'customer_id_1',
+    key: {
+      customer_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'restaurant_id_1',
+    key: {
+      restaurant_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'rider_id_1',
+    key: {
+      rider_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'placed_at_1',
+    key: {
+      placed_at: 1
+    },
+    unique: false
+  }
+]

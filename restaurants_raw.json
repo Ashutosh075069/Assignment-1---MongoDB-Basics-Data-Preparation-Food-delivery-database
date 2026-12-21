@@ -1,0 +1,334 @@
+[
+ {
+  "_id": "R01",
+  "name": "Spice Route",
+  "cuisines": [
+   "North Indian"
+  ],
+  "city": "delhi",
+  "area": "Rohini",
+  "rating_avg": 4.6,
+  "avg_prep_minutes": 19,
+  "is_active": true,
+  "opened_on": "2022-04-02"
+ },
+ {
+  "_id": "R02",
+  "name": "Tandoor Tales",
+  "cuisines": "North Indian, Biryani",
+  "city": "Gurugram",
+  "area": "Sohna Road",
+  "rating_avg": -1,
+  "avg_prep_minutes": 0,
+  "is_active": true,
+  "opened_on": "2024-02-21"
+ },
+ {
+  "_id": "R03",
+  "name": "Dosa Junction",
+  "cuisines": [
+   "SOUTH INDIAN"
+  ],
+  "city": "Noida",
+  "area": "Sector 18",
+  "avg_prep_minutes": 20,
+  "is_active": true,
+  "opened_on": "24 May 2023"
+ },
+ {
+  "_id": "R04",
+  "name": "Wok This Way",
+  "cuisines": [
+   "Chinese"
+  ],
+  "city": "Delhi",
+  "area": "Karol Bagh",
+  "rating_avg": 4.6,
+  "avg_prep_minutes": 10,
+  "is_active": true,
+  "opened_on": "2022-06-29"
+ },
+ {
+  "_id": "R05",
+  "name": "Pizza Piazza",
+  "cuisines": "Italian, Fast Food",
+  "city": "Gurugram",
+  "area": "Sector 56",
+  "rating_avg": 7.5,
+  "avg_prep_minutes": 24,
+  "is_active": "yes",
+  "opened_on": "2024-06-18"
+ },
+ {
+  "_id": "R06",
+  "name": "Biryani Bazaar",
+  "cuisines": [
+   "Biryani"
+  ],
+  "city": "Noida",
+  "area": "Greater Noida West",
+  "rating_avg": 4.2,
+  "avg_prep_minutes": 12,
+  "is_active": true,
+  "opened_on": "10 Aug 2023"
+ },
+ {
+  "_id": "R07",
+  "name": "Burger Barn",
+  "cuisines": [
+   "Fast Food"
+  ],
+  "city": " delhi",
+  "area": "Rohini",
+  "rating_avg": 4.5,
+  "avg_prep_minutes": 16,
+  "is_active": false,
+  "opened_on": "11/12/2022"
+ },
+ {
+  "_id": "R08",
+  "name": "Sweet Tooth Studio",
+  "cuisines": [
+   "DESSERTS"
+  ],
+  "city": "Gurugram",
+  "area": "Sector 56",
+  "rating_avg": 4.7,
+  "avg_prep_minutes": 13,
+  "is_active": true,
+  "opened_on": "2022-12-19"
+ },
+ {
+  "_id": "R09",
+  "name": "Green Bowl Kitchen",
+  "cuisines": [
+   "Healthy"
+  ],
+  "city": "Noida",
+  "area": "Sector 137",
+  "rating_avg": "3.8",
+  "avg_prep_minutes": 20,
+  "is_active": "yes",
+  "opened_on": "29/02/2024"
+ },
+ {
+  "_id": "R10",
+  "name": "Delhi Darbar",
+  "cuisines": [
+   "North Indian",
+   "Chinese"
+  ],
+  "city": "Delhi",
+  "area": "Karol Bagh",
+  "rating_avg": "4.6",
+  "avg_prep_minutes": 11,
+  "is_active": "yes",
+  "opened_on": "20/12/2025"
+ },
+ {
+  "_id": "R11",
+  "name": "Madras Cafe",
+  "cuisines": [
+   "South Indian"
+  ],
+  "city": "Gurugram",
+  "area": "Golf Course Road",
+  "rating_avg": 45,
+  "avg_prep_minutes": 11,
+  "is_active": true,
+  "opened_on": "2022-02-27"
+ },
+ {
+  "_id": "R12",
+  "name": " Dragon Palace ",
+  "cuisines": [
+   "chinese"
+  ],
+  "city": "Noida",
+  "area": "Sector 137",
+  "rating_avg": "4.0",
+  "avg_prep_minutes": 18,
+  "is_active": true,
+  "opened_on": "2025-10-29"
+ },
+ {
+  "_id": "R13",
+  "name": "Little Italy Express",
+  "cuisines": [
+   "Italian"
+  ],
+  "city": "Delhi",
+  "area": "Dwarka",
+  "avg_prep_minutes": 20,
+  "is_active": true,
+  "opened_on": "2025-12-29"
+ },
+ {
+  "_id": "R14",
+  "name": " Nawabi Dum ",
+  "cuisines": "Biryani, North Indian",
+  "city": "GURUGRAM",
+  "area": "Golf Course Road",
+  "rating_avg": 4.3,
+  "avg_prep_minutes": 21,
+  "is_active": true,
+  "opened_on": "2023-08-19"
+ },
+ {
+  "_id": "R15",
+  "name": "Snack Stop",
+  "cuisines": [
+   "fast food"
+  ],
+  "city": "Noida ",
+  "area": "Sector 18",
+  "rating_avg": 3.7,
+  "avg_prep_minutes": 30,
+  "is_active": "yes",
+  "opened_on": "2023-04-17"
+ },
+ {
+  "_id": "R16",
+  "name": "Cake Walk",
+  "cuisines": [
+   "Desserts"
+  ],
+  "city": "Delhi",
+  "area": "Rohini",
+  "rating_avg": 4.0,
+  "avg_prep_minutes": 18,
+  "is_active": true,
+  "opened_on": "07/11/2024"
+ },
+ {
+  "_id": "R17",
+  "name": " Fresh Fork ",
+  "cuisines": [
+   "HEALTHY",
+   "italian"
+  ],
+  "city": "Gurugram ",
+  "area": "Golf Course Road",
+  "avg_prep_minutes": 20,
+  "is_active": true,
+  "opened_on": "9 Jun 2024"
+ },
+ {
+  "_id": "R18",
+  "name": "Punjabi Dhaba",
+  "cuisines": [
+   "NORTH INDIAN"
+  ],
+  "city": "noida",
+  "area": "Greater Noida West",
+  "rating_avg": 3.4,
+  "avg_prep_minutes": 28,
+  "is_active": true,
+  "opened_on": "06/12/2025"
+ },
+ {
+  "_id": "R19",
+  "name": "Idli Express",
+  "cuisines": "South Indian, Fast Food",
+  "city": " delhi",
+  "area": "Saket",
+  "rating_avg": "4.7",
+  "avg_prep_minutes": 17,
+  "is_active": true,
+  "opened_on": "2025-11-20"
+ },
+ {
+  "_id": "R20",
+  "name": "Noodle Nation",
+  "cuisines": [
+   "Chinese",
+   "Fast Food"
+  ],
+  "city": "Gurugram",
+  "area": "Sohna Road",
+  "rating_avg": 4.1,
+  "avg_prep_minutes": 12,
+  "is_active": false,
+  "opened_on": "18 Apr 2023"
+ },
+ {
+  "_id": "R21",
+  "name": "Crust and Co",
+  "cuisines": [
+   "ITALIAN"
+  ],
+  "city": "noida",
+  "area": "Sector 18",
+  "rating_avg": 4.8,
+  "avg_prep_minutes": 13,
+  "is_active": true,
+  "opened_on": "12 Nov 2024"
+ },
+ {
+  "_id": "R22",
+  "name": "Hyderabad House",
+  "cuisines": [
+   "BIRYANI"
+  ],
+  "city": "Delhi",
+  "area": "Rohini",
+  "rating_avg": 3.8,
+  "avg_prep_minutes": 15,
+  "is_active": true,
+  "opened_on": "2022-10-28"
+ },
+ {
+  "_id": "R23",
+  "name": "Wrap It Up",
+  "cuisines": [
+   "Fastfood",
+   "healthy"
+  ],
+  "city": "Gurugram",
+  "area": "Sector 56",
+  "rating_avg": 4.1,
+  "avg_prep_minutes": 25,
+  "is_active": "yes",
+  "opened_on": "15/02/2024"
+ },
+ {
+  "_id": "R24",
+  "name": "Frozen Spoon",
+  "cuisines": [
+   "DESSERTS"
+  ],
+  "city": "Noida",
+  "area": "Greater Noida West",
+  "rating_avg": 3.9,
+  "avg_prep_minutes": -15,
+  "is_active": true,
+  "opened_on": "2022-01-24"
+ },
+ {
+  "_id": "R25",
+  "name": "Spice Route ",
+  "cuisines": [
+   "NorthIndian"
+  ],
+  "city": "Delhi ",
+  "area": "Rohini",
+  "rating_avg": 4.6,
+  "avg_prep_minutes": 19,
+  "is_active": true,
+  "opened_on": "02/04/2022"
+ },
+ {
+  "_id": "R26",
+  "name": "TANDOOR TALES",
+  "cuisines": [
+   "North-Indian",
+   "biryani"
+  ],
+  "city": "gurgaon",
+  "area": "Sohna Road",
+  "rating_avg": 3.9,
+  "avg_prep_minutes": 28,
+  "is_active": true,
+  "opened_on": "21/02/2024"
+ }
+]

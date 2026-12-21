@@ -1,0 +1,59 @@
+COUNTS
+collection   | raw   | removed_duplicates | rejected | clean 
+-------------+-------+--------------------+----------+-------
+customers    | 126   | 6                  | 0        | 120   
+restaurants  | 26    | 2                  | 0        | 24    
+riders       | 31    | 1                  | 0        | 30    
+orders       | 615   | 15                 | 18       | 582   
+
+CLEANING LOG
+step | collection  | issue                                                          | found | result                
+-----+-------------+----------------------------------------------------------------+-------+-----------------------
+1    | riders      | duplicate riders (same phone)                                  | 1     | removed 1             
+2    | riders      | vehicle.type spelling variants                                 | 12    | fixed 12              
+3    | riders      | vehicle.number in a wrong format                               | 7     | fixed 7               
+4    | riders      | status spelling variants                                       | 8     | fixed 8               
+5    | riders      | joined_on stored as text                                       | 31    | fixed 31              
+6    | restaurants | duplicate restaurants (same name and city)                     | 2     | removed 2             
+7    | restaurants | city and name spelling or spacing                              | 14    | fixed 14              
+8    | restaurants | cuisines stored as text instead of an array                    | 4     | fixed 4               
+9    | restaurants | cuisine label variants (case, hyphen, spacing)                 | 12    | fixed 12              
+10   | restaurants | rating_avg stored as text                                      | 4     | fixed 4               
+11   | restaurants | rating_avg outside 0 to 5                                      | 3     | fixed 1, nulled 2     
+12   | restaurants | avg_prep_minutes zero or negative                              | 2     | nulled 2              
+13   | restaurants | is_active stored as text                                       | 5     | fixed 5               
+14   | restaurants | opened_on stored as text                                       | 26    | fixed 26              
+15   | customers   | duplicate people (same phone)                                  | 6     | removed 6             
+16   | customers   | name spelling or spacing                                       | 12    | fixed 12              
+17   | customers   | city spelled in a non-standard way                             | 41    | fixed 41              
+18   | customers   | city missing                                                   | 4     | recovered 4           
+19   | customers   | phone with +91, spaces or hyphens                              | 14    | fixed 14              
+20   | customers   | phone that is not a valid 10 digit number                      | 2     | nulled 2              
+21   | customers   | email empty string or absent                                   | 9     | fixed 9               
+22   | customers   | email with capital letters                                     | 7     | fixed 7               
+23   | customers   | is_premium stored as text                                      | 8     | fixed 8               
+24   | customers   | signup_date stored as text                                     | 123   | fixed 121             
+25   | customers   | signup_date is an impossible date (31/02)                      | 2     | nulled 2              
+26   | orders      | duplicate rows (same order_no)                                 | 15    | removed 15            
+27   | orders      | order_no, customer_id or rider_id with spaces or lower case    | 23    | fixed 23              
+28   | orders      | ids that pointed to a duplicate customer, restaurant or rider  | 21    | remapped 21           
+29   | orders      | status spelling variants                                       | 41    | fixed 41              
+30   | orders      | payment.method variants (Gpay, Cash, Paytm ...)                | 46    | fixed 46              
+31   | orders      | placed_at / delivered_at stored as text                        | 615   | fixed 615             
+32   | orders      | placed_at is an impossible date                                | 4     | recovered 4           
+33   | orders      | delivered_at earlier than placed_at                            | 6     | fixed 6               
+34   | orders      | delivery_minutes disagrees with timestamps                     | 7     | fixed 7               
+35   | orders      | order_value stored as text                                     | 10    | fixed 10              
+36   | orders      | order_value different from sum of items                        | 0     | fixed 0               
+37   | orders      | distance_km stored as text                                     | 8     | fixed 8               
+38   | orders      | distance_km negative                                           | 4     | fixed 4               
+39   | orders      | distance_km above 50                                           | 3     | fixed 3               
+40   | orders      | item qty stored as text                                        | 6     | fixed 6               
+41   | orders      | item qty negative                                              | 3     | fixed 3               
+42   | orders      | item qty zero (phantom line)                                   | 2     | removed 2             
+43   | orders      | rating outside 1 to 5                                          | 4     | nulled 4              
+44   | orders      | rejected: cancelled_with_delivery_time                         | 3     | rejected 3            
+45   | orders      | rejected: delivered_without_rider                              | 5     | rejected 5            
+46   | orders      | rejected: unknown_customer                                     | 4     | rejected 4            
+47   | orders      | rejected: unknown_restaurant                                   | 3     | rejected 3            
+48   | orders      | rejected: unknown_rider                                        | 3     | rejected 3            

@@ -1,0 +1,136 @@
+BEFORE / AFTER (same checks on raw and clean collections)
+collection   | check                                                              | before | after 
+-------------+--------------------------------------------------------------------+--------+-------
+customers    | documents                                                          | 126    | 120   
+customers    | duplicate people (same phone)                                      | 6      | 0     
+customers    | city spelled in a non-standard way                                 | 41     | 0     
+customers    | city missing or empty                                              | 4      | 0     
+customers    | email empty string or field absent                                 | 9      | 0     
+customers    | email has capital letters                                          | 7      | 0     
+customers    | email is null (allowed, optional field)  [allowed]                 | 4      | 9     
+customers    | phone not a 10 digit mobile number                                 | 16     | 0     
+customers    | phone is null (allowed, optional field)  [allowed]                 | 0      | 2     
+customers    | is_premium not a boolean                                           | 8      | 0     
+customers    | signup_date stored as text                                         | 123    | 0     
+customers    | signup_date is not a real date                                     | 2      | 0     
+customers    | signup_date is null (allowed, unknown for old accounts)  [allowed] | 3      | 5     
+customers    | name has odd spacing or capitals                                   | 12     | 0     
+restaurants  | documents                                                          | 26     | 24    
+restaurants  | duplicate restaurants (same name and city)                         | 2      | 0     
+restaurants  | city spelled in a non-standard way                                 | 10     | 0     
+restaurants  | cuisines stored as text, not an array                              | 4      | 0     
+restaurants  | cuisine label not in the standard list                             | 12     | 0     
+restaurants  | rating_avg stored as text                                          | 4      | 0     
+restaurants  | rating_avg outside 0 to 5                                          | 3      | 0     
+restaurants  | rating_avg missing or null (allowed, new restaurants)  [allowed]   | 3      | 5     
+restaurants  | avg_prep_minutes zero or negative                                  | 2      | 0     
+restaurants  | is_active not a boolean                                            | 5      | 0     
+restaurants  | opened_on stored as text                                           | 26     | 0     
+restaurants  | name has extra spaces                                              | 4      | 0     
+riders       | documents                                                          | 31     | 30    
+riders       | duplicate riders (same phone)                                      | 1      | 0     
+riders       | vehicle.type not in the standard list                              | 12     | 0     
+riders       | vehicle.number not in plate format                                 | 7      | 0     
+riders       | status not in the standard list                                    | 8      | 0     
+riders       | joined_on stored as text                                           | 31     | 0     
+orders       | documents                                                          | 615    | 582   
+orders       | duplicate rows (same order_no)                                     | 15     | 0     
+orders       | order_no has spaces                                                | 6      | 0     
+orders       | status not Delivered or Cancelled                                  | 41     | 0     
+orders       | payment.method not in the standard list                            | 46     | 0     
+orders       | customer_id has spaces or lower case                               | 12     | 0     
+orders       | rider_id has spaces or lower case                                  | 5      | 0     
+orders       | order_value stored as text                                         | 10     | 0     
+orders       | distance_km stored as text                                         | 8      | 0     
+orders       | an item qty stored as text                                         | 6      | 0     
+orders       | placed_at stored as text                                           | 615    | 0     
+orders       | distance_km missing or null (allowed, GPS failure)  [allowed]      | 6      | 6     
+orders       | distance_km zero or negative                                       | 4      | 0     
+orders       | distance_km above 50                                               | 3      | 0     
+orders       | rating outside 1 to 5                                              | 4      | 0     
+orders       | an item qty zero or negative                                       | 5      | 0     
+orders       | placed_at is not a real date                                       | 4      | 0     
+orders       | delivered_at earlier than placed_at                                | 6      | 0     
+orders       | delivery_minutes disagrees with the timestamps                     | 7      | 0     
+orders       | Delivered order without a rider                                    | 5      | 0     
+orders       | Cancelled order that has a delivered_at                            | 3      | 0     
+orders       | customer_id points to no customer                                  | 4      | 0     
+orders       | restaurant_id points to no restaurant                              | 3      | 0     
+orders       | rider_id points to no rider                                        | 3      | 0     
+
+Problems left in clean data (rows marked [allowed] are valid missing values and are not problems):
+none
+
+Why rejected orders were rejected (orders_rejected):
+[
+  {
+    _id: 'cancelled_with_delivery_time',
+    n: 3
+  },
+  {
+    _id: 'delivered_without_rider',
+    n: 5
+  },
+  {
+    _id: 'unknown_customer',
+    n: 4
+  },
+  {
+    _id: 'unknown_restaurant',
+    n: 3
+  },
+  {
+    _id: 'unknown_rider',
+    n: 3
+  }
+]
+
+The schema validator blocks bad inserts. Trying an order with qty 0 and status 'delivered':
+blocked: Document failed validation
+orders count is still 582
+
+Indexes on orders:
+[
+  {
+    name: '_id_',
+    key: {
+      _id: 1
+    },
+    unique: true
+  },
+  {
+    name: 'order_no_1',
+    key: {
+      order_no: 1
+    },
+    unique: true
+  },
+  {
+    name: 'customer_id_1',
+    key: {
+      customer_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'restaurant_id_1',
+    key: {
+      restaurant_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'rider_id_1',
+    key: {
+      rider_id: 1
+    },
+    unique: false
+  },
+  {
+    name: 'placed_at_1',
+    key: {
+      placed_at: 1
+    },
+    unique: false
+  }
+]

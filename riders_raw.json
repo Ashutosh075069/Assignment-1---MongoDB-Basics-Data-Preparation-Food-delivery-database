@@ -1,0 +1,374 @@
+[
+ {
+  "_id": "D01",
+  "name": "Rohan Saxena",
+  "phone": "8791016992",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "DL10GT4129"
+  },
+  "joined_on": "31/08/2024",
+  "status": "Active"
+ },
+ {
+  "_id": "D02",
+  "name": "Sneha Mishra",
+  "phone": "9451435115",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Bike",
+   "number": "HR26SX9427"
+  },
+  "joined_on": "2025-07-19",
+  "status": "Active"
+ },
+ {
+  "_id": "D03",
+  "name": "Rohan Joshi",
+  "phone": "9747147323",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Bike",
+   "number": "UP16FJ7067"
+  },
+  "joined_on": "2025-10-13",
+  "status": "Inactive"
+ },
+ {
+  "_id": "D04",
+  "name": "Tanvi Verma",
+  "phone": "9132744043",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "bicycle",
+   "number": null
+  },
+  "joined_on": "2026-01-07",
+  "status": "on_leave"
+ },
+ {
+  "_id": "D05",
+  "name": "Ritu Pandey",
+  "phone": "9428243143",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Motorbike",
+   "number": "HR26LV2526"
+  },
+  "joined_on": "2024-12-29",
+  "status": "Active"
+ },
+ {
+  "_id": "D06",
+  "name": "Aditya Kumar",
+  "phone": "6495744158",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Bike",
+   "number": "UP 14 NF 8723"
+  },
+  "joined_on": "2025-06-08",
+  "status": "Active"
+ },
+ {
+  "_id": "D07",
+  "name": "Amit Kapoor",
+  "phone": "7042651162",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "BIKE",
+   "number": "DL09WL9866"
+  },
+  "joined_on": "2024-07-31",
+  "status": "Active"
+ },
+ {
+  "_id": "D08",
+  "name": "Ananya Gupta",
+  "phone": "7710528659",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Bike",
+   "number": "HR51PA6299"
+  },
+  "joined_on": "2025-11-06",
+  "status": "Active"
+ },
+ {
+  "_id": "D09",
+  "name": "Priya Saxena",
+  "phone": "7000714655",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Bicycle",
+   "number": null
+  },
+  "joined_on": "2024-11-30",
+  "status": "Active "
+ },
+ {
+  "_id": "D10",
+  "name": "Divya Verma",
+  "phone": "7348883022",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "BIKE",
+   "number": "DL09ZL5193"
+  },
+  "joined_on": "2025-11-14",
+  "status": "Active "
+ },
+ {
+  "_id": "D11",
+  "name": "Rohan Saxena",
+  "phone": "7338430590",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "scooter",
+   "number": "HR 51 DW 3083"
+  },
+  "joined_on": "2025-06-14",
+  "status": "ACTIVE"
+ },
+ {
+  "_id": "D12",
+  "name": "Vikas Kapoor",
+  "phone": "8354834474",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Bicycle",
+   "number": null
+  },
+  "joined_on": "21 Aug 2024",
+  "status": "active"
+ },
+ {
+  "_id": "D13",
+  "name": "Aditya Mishra",
+  "phone": "8593929817",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Bike",
+   "number": "DL01GZ7665"
+  },
+  "joined_on": "22/12/2025",
+  "status": "On leave"
+ },
+ {
+  "_id": "D14",
+  "name": "Vivaan Mehta",
+  "phone": "9303752680",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "HR51ST7669"
+  },
+  "joined_on": "25/09/2024",
+  "status": "ACTIVE"
+ },
+ {
+  "_id": "D15",
+  "name": "Sneha Verma",
+  "phone": "7761253982",
+  "city": "Noida",
+  "vehicle": {
+   "type": "motorcycle",
+   "number": "UP14-SL4875"
+  },
+  "joined_on": "2025-09-26",
+  "status": "Active"
+ },
+ {
+  "_id": "D16",
+  "name": "Sandeep Chaudhary",
+  "phone": "7080908627",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "DL09HE7898"
+  },
+  "joined_on": "2025-05-02",
+  "status": "Active"
+ },
+ {
+  "_id": "D17",
+  "name": "Vivaan Agarwal",
+  "phone": "7743680431",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "cycle",
+   "number": null
+  },
+  "joined_on": "13 Sep 2024",
+  "status": "Active"
+ },
+ {
+  "_id": "D18",
+  "name": "Kavya Malhotra",
+  "phone": "9261422515",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "UP16CN6545"
+  },
+  "joined_on": "01/09/2025",
+  "status": "Active"
+ },
+ {
+  "_id": "D19",
+  "name": "Amit Yadav",
+  "phone": "8260581885",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Motorbike",
+   "number": "DL10VG9508"
+  },
+  "joined_on": "23/01/2026",
+  "status": "Active"
+ },
+ {
+  "_id": "D20",
+  "name": "Arjun Malhotra",
+  "phone": "6770913175",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "bike",
+   "number": "HR51AN1771"
+  },
+  "joined_on": "2026-01-31",
+  "status": "Active"
+ },
+ {
+  "_id": "D21",
+  "name": "Sneha Saxena",
+  "phone": "9764479783",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "UP14PT2948"
+  },
+  "joined_on": "17 Aug 2025",
+  "status": "Inactive"
+ },
+ {
+  "_id": "D22",
+  "name": "Amit Saxena",
+  "phone": "6342365966",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "DL01FP9979"
+  },
+  "joined_on": "09/05/2025",
+  "status": "Active"
+ },
+ {
+  "_id": "D23",
+  "name": "Pooja Malhotra",
+  "phone": "8741547733",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Bike ",
+   "number": "hr26rk4819"
+  },
+  "joined_on": "2024-12-11",
+  "status": "Active"
+ },
+ {
+  "_id": "D24",
+  "name": "Karan Verma",
+  "phone": "6446181183",
+  "city": "Noida",
+  "vehicle": {
+   "type": "BIKE",
+   "number": "UP16-DS9775"
+  },
+  "joined_on": "2025-04-23",
+  "status": "Active"
+ },
+ {
+  "_id": "D25",
+  "name": "Riya Agarwal",
+  "phone": "8049153216",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Bike",
+   "number": "DL10SA8652"
+  },
+  "joined_on": "2025-02-24",
+  "status": "ACTIVE"
+ },
+ {
+  "_id": "D26",
+  "name": "Nikhil Bansal",
+  "phone": "7173675127",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Motorbike",
+   "number": "HR26MM6286"
+  },
+  "joined_on": "2025-04-30",
+  "status": "Active"
+ },
+ {
+  "_id": "D27",
+  "name": "Neha Yadav",
+  "phone": "6747260012",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Bike",
+   "number": "UP16YF7371"
+  },
+  "joined_on": "28/08/2025",
+  "status": "Active"
+ },
+ {
+  "_id": "D28",
+  "name": "Saurabh Mishra",
+  "phone": "9367666971",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Bike",
+   "number": "DL09VY8920"
+  },
+  "joined_on": "2024-08-12",
+  "status": "ACTIVE"
+ },
+ {
+  "_id": "D29",
+  "name": "Vikas Arora",
+  "phone": "9489198409",
+  "city": "Gurugram",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "HR26SV8669"
+  },
+  "joined_on": "20 Jun 2025",
+  "status": "Active"
+ },
+ {
+  "_id": "D30",
+  "name": "Kavya Joshi",
+  "phone": "7245900471",
+  "city": "Noida",
+  "vehicle": {
+   "type": "Bike",
+   "number": "UP14-XU1493"
+  },
+  "joined_on": "2024-11-12",
+  "status": "Active"
+ },
+ {
+  "_id": "D31",
+  "name": "rohan saxena",
+  "phone": "+91 87910 16992",
+  "city": "Delhi",
+  "vehicle": {
+   "type": "Scooter",
+   "number": "dl10gt4129"
+  },
+  "joined_on": "31 Aug 2024",
+  "status": "Active"
+ }
+]

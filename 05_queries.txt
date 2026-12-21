@@ -1,0 +1,352 @@
+
+=== A1 insertOne: add a new order (the validator checks it)
+true
+
+=== A2 updateOne $set rating, then read it back
+[
+  {
+    order_no: 'ORD-90001',
+    order_value: 340,
+    rating: 5
+  }
+]
+
+=== A3 deleteOne: test order removed, count is back to
+582
+
+=== B1 counts: all orders / Delivered / Cancelled
+{
+  all: 582,
+  delivered: 518,
+  cancelled: 64
+}
+
+=== B2 filter + projection + sort + limit: top 5 UPI orders of Rs 800 or more
+[
+  {
+    order_no: 'ORD-10278',
+    order_value: 2410,
+    payment: {
+      method: 'UPI'
+    }
+  },
+  {
+    order_no: 'ORD-10521',
+    order_value: 2320,
+    payment: {
+      method: 'UPI'
+    }
+  },
+  {
+    order_no: 'ORD-10309',
+    order_value: 2110,
+    payment: {
+      method: 'UPI'
+    }
+  },
+  {
+    order_no: 'ORD-10218',
+    order_value: 1975,
+    payment: {
+      method: 'UPI'
+    }
+  },
+  {
+    order_no: 'ORD-10202',
+    order_value: 1800,
+    payment: {
+      method: 'UPI'
+    }
+  }
+]
+
+=== B3 sort on two fields: 5 slowest deliveries
+[
+  {
+    order_no: 'ORD-10263',
+    distance_km: 9.9,
+    delivery_minutes: 80
+  },
+  {
+    order_no: 'ORD-10036',
+    distance_km: 12,
+    delivery_minutes: 76
+  },
+  {
+    order_no: 'ORD-10273',
+    distance_km: 11.5,
+    delivery_minutes: 76
+  },
+  {
+    order_no: 'ORD-10495',
+    distance_km: 8.6,
+    delivery_minutes: 76
+  },
+  {
+    order_no: 'ORD-10338',
+    distance_km: 11.4,
+    delivery_minutes: 73
+  }
+]
+
+=== B4 array field: orders where Butter Chicken was ordered 2 or more times ($elemMatch)
+{
+  count: 19,
+  sample: [
+    {
+      order_no: 'ORD-10058',
+      items: [
+        {
+          item_name: 'Rajma Chawal',
+          qty: 1
+        },
+        {
+          item_name: 'Butter Chicken',
+          qty: 2
+        }
+      ]
+    },
+    {
+      order_no: 'ORD-10074',
+      items: [
+        {
+          item_name: 'Rajma Chawal',
+          qty: 1
+        },
+        {
+          item_name: 'Butter Chicken',
+          qty: 2
+        },
+        {
+          item_name: 'Paneer Tikka',
+          qty: 1
+        }
+      ]
+    }
+  ]
+}
+
+=== B5 date range: orders placed in April 2026
+187
+
+=== B6 null handling: delivered orders with and without a rating
+{
+  rated: 365,
+  not_rated: 153
+}
+
+=== B7 distinct values
+{
+  payment_methods: [
+    'COD',
+    'Card',
+    'UPI',
+    'Wallet'
+  ],
+  cuisines: [
+    'Biryani',
+    'Chinese',
+    'Desserts',
+    'Fast Food',
+    'Healthy',
+    'Italian',
+    'North Indian',
+    'South Indian'
+  ]
+}
+
+=== B8 array membership: active Chinese restaurants, best rated first
+[
+  {
+    name: 'Delhi Darbar',
+    city: 'Delhi',
+    rating_avg: 4.6
+  },
+  {
+    name: 'Wok This Way',
+    city: 'Delhi',
+    rating_avg: 4.6
+  },
+  {
+    name: 'Dragon Palace',
+    city: 'Noida',
+    rating_avg: 4
+  }
+]
+
+=== C1 order -> customer (reference): the 3 biggest delivered orders and who placed them
+[
+  {
+    order_no: 'ORD-10060',
+    order_value: 3290,
+    customer_name: 'Karan Bansal',
+    customer_city: 'Delhi'
+  },
+  {
+    order_no: 'ORD-10035',
+    order_value: 3030,
+    customer_name: 'Sandeep Tiwari',
+    customer_city: 'Gurugram'
+  },
+  {
+    order_no: 'ORD-10150',
+    order_value: 2590,
+    customer_name: 'Suresh Singh',
+    customer_city: 'Gurugram'
+  }
+]
+
+=== C2 one order joined to customer, restaurant and rider (three references)
+[
+  {
+    order_no: 'ORD-10001',
+    status: 'Delivered',
+    delivery_minutes: 39,
+    customer: 'Riya Tiwari',
+    restaurant: 'Frozen Spoon',
+    cuisines: [
+      'Desserts'
+    ],
+    rider: 'Sneha Verma',
+    vehicle: 'Bike'
+  }
+]
+
+=== C3 revenue per restaurant (group on the reference, then look the name up)
+[
+  {
+    orders: 48,
+    revenue: 48805,
+    restaurant: 'Little Italy Express',
+    city: 'Delhi',
+    avg_minutes: 41.9
+  },
+  {
+    orders: 56,
+    revenue: 35400,
+    restaurant: 'Wok This Way',
+    city: 'Delhi',
+    avg_minutes: 33.1
+  },
+  {
+    orders: 28,
+    revenue: 34375,
+    restaurant: 'Nawabi Dum',
+    city: 'Gurugram',
+    avg_minutes: 44.7
+  },
+  {
+    orders: 53,
+    revenue: 32200,
+    restaurant: 'Delhi Darbar',
+    city: 'Delhi',
+    avg_minutes: 35.2
+  },
+  {
+    orders: 27,
+    revenue: 20565,
+    restaurant: 'Spice Route',
+    city: 'Delhi',
+    avg_minutes: 40.7
+  }
+]
+
+=== C4 customers who never ordered (a lookup that finds nothing)
+{
+  count: {
+    customers_without_orders: 15
+  },
+  first_three: [
+    {
+      _id: 'C040',
+      name: 'Aarav Tiwari',
+      city: 'Gurugram'
+    },
+    {
+      _id: 'C064',
+      name: 'Aarav Saxena',
+      city: 'Delhi'
+    },
+    {
+      _id: 'C086',
+      name: 'Isha Gupta',
+      city: 'Gurugram'
+    }
+  ]
+}
+
+=== C5 delivery time by vehicle type (orders -> riders, vehicle is embedded in the rider)
+[
+  {
+    orders: 43,
+    vehicle: 'Bicycle',
+    avg_minutes: 43.5,
+    avg_km: 3.25
+  },
+  {
+    orders: 308,
+    vehicle: 'Bike',
+    avg_minutes: 40.9,
+    avg_km: 3.53
+  },
+  {
+    orders: 162,
+    vehicle: 'Scooter',
+    avg_minutes: 41.8,
+    avg_km: 3.87
+  }
+]
+
+=== C6 embedded items need no join: 5 best selling items by units
+[
+  {
+    units: 74,
+    sales: 4810,
+    item: 'Garlic Naan'
+  },
+  {
+    units: 65,
+    sales: 11095,
+    item: 'Chicken Momos'
+  },
+  {
+    units: 62,
+    sales: 10820,
+    item: 'Veg Hakka Noodles'
+  },
+  {
+    units: 61,
+    sales: 12060,
+    item: 'Veg Manchurian'
+  },
+  {
+    units: 59,
+    sales: 19870,
+    item: 'Butter Chicken'
+  }
+]
+
+=== C7 orders -> restaurants -> city: volume, speed and cancellation rate
+[
+  {
+    orders: 250,
+    cancelled: 34,
+    city: 'Delhi',
+    cancel_pct: 13.6,
+    avg_minutes: 37.7
+  },
+  {
+    orders: 172,
+    cancelled: 13,
+    city: 'Gurugram',
+    cancel_pct: 7.6,
+    avg_minutes: 42.5
+  },
+  {
+    orders: 160,
+    cancelled: 17,
+    city: 'Noida',
+    cancel_pct: 10.6,
+    avg_minutes: 46
+  }
+]

@@ -1,0 +1,4 @@
+customers_raw    loaded 126 documents
+restaurants_raw  loaded 26 documents
+riders_raw       loaded 31 documents
+orders_raw       loaded 615 documents
