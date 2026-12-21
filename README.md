@@ -85,21 +85,6 @@ The screenshots are images of the terminal output from running the scripts with 
 
 | Step | Screenshot |
 | --- | --- |
-| Raw data loaded | ![load](screenshots/01_load_raw.png) |
-| Problems found in raw data | ![audit](screenshots/02_audit_raw.png) |
-| Cleaning and final counts | ![clean](screenshots/03_clean_and_load.png) |
-| Before and after counts | ![before after](screenshots/04_before_after.png) |
-| Why orders were rejected | ![rejected](screenshots/04_rejected_reasons.png) |
-| Validator blocks a bad order | ![validator](screenshots/04_validator_test.png) |
-| Insert, update, delete | ![crud](screenshots/05a_insert_update_delete.png) |
-| Counts, filter, projection, sort | ![filters](screenshots/05b_counts_filter_projection.png) |
-| Sorting on two fields, arrays | ![sort](screenshots/05b2_sort_and_arrays.png) |
-| Dates, nulls, distinct | ![dates](screenshots/05c_dates_nulls_distinct.png) |
-| Relationship queries with $lookup | ![lookup](screenshots/05d_lookup_queries.png) |
-| More relationship queries | ![lookup 2](screenshots/05e_lookup_queries_2.png) |
-| Collections in the database | ![collections](screenshots/06_collections.png) |
-| One order document | ![order](screenshots/07_sample_order.png) |
-| Indexes | ![indexes](screenshots/08_indexes.png) |
 
 ## Notes
 
